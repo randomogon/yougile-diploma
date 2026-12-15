@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "YouGile — диплом QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://yougile.com/api-v2"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "project_id",
+      "value": ""
+    },
+    {
+      "key": "board_id",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Позитивные",
+      "item": [
+        {
+          "name": "API-01. Список проектов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Структура списка\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); });",
+                  "const data = pm.response.json(); if (Array.isArray(data.content) && data.content.length) pm.collectionVariables.set(\"project_id\", data.content[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/projects",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-02. Список досок",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Структура списка\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); });",
+                  "const data = pm.response.json(); if (Array.isArray(data.content) && data.content.length) pm.collectionVariables.set(\"board_id\", data.content[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/boards",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "boards"
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-03. Список задач",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Структура списка\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); });",
+                  "const data = pm.response.json(); if (Array.isArray(data.content) && data.content.length) pm.collectionVariables.set(\"task_id\", data.content[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/task-list",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "task-list"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Негативные",
+      "item": [
+        {
+          "name": "API-04. Без токена",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Ошибка авторизации\", function () { pm.expect(pm.response.json().statusCode).to.eql(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/projects",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-05. Невалидный токен",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + ['invalid', 'test', 'token'].join('-') });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Ошибка авторизации\", function () { pm.expect(pm.response.json().statusCode).to.eql(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/projects",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

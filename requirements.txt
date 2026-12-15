@@ -1,0 +1,6 @@
+selenium
+pytest
+requests
+python-dotenv
+allure-pytest
+flake8
