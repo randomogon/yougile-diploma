@@ -48,8 +48,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "pm.test(\"Структура списка\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); });",
-                  "const data = pm.response.json(); if (Array.isArray(data.content) && data.content.length) pm.collectionVariables.set(\"project_id\", data.content[0].id);"
+                  "pm.test(\"Структура списка и поля элементов\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); data.content.forEach(function (item) { pm.expect(item.id).to.be.a(\"string\").and.not.empty; pm.expect(item.title).to.be.a(\"string\"); }); });",
+                  "const savedResponse = pm.response.json(); if (pm.response.code === 200 && Array.isArray(savedResponse.content) && savedResponse.content.length && typeof savedResponse.content[0].id === \"string\" && savedResponse.content[0].id) pm.collectionVariables.set(\"project_id\", savedResponse.content[0].id);"
                 ]
               }
             }
@@ -82,8 +82,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "pm.test(\"Структура списка\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); });",
-                  "const data = pm.response.json(); if (Array.isArray(data.content) && data.content.length) pm.collectionVariables.set(\"board_id\", data.content[0].id);"
+                  "pm.test(\"Структура списка и поля элементов\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); data.content.forEach(function (item) { pm.expect(item.id).to.be.a(\"string\").and.not.empty; pm.expect(item.title).to.be.a(\"string\"); }); });",
+                  "const savedResponse = pm.response.json(); if (pm.response.code === 200 && Array.isArray(savedResponse.content) && savedResponse.content.length && typeof savedResponse.content[0].id === \"string\" && savedResponse.content[0].id) pm.collectionVariables.set(\"board_id\", savedResponse.content[0].id);"
                 ]
               }
             }
@@ -116,8 +116,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "pm.test(\"Структура списка\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); });",
-                  "const data = pm.response.json(); if (Array.isArray(data.content) && data.content.length) pm.collectionVariables.set(\"task_id\", data.content[0].id);"
+                  "pm.test(\"Структура списка и поля элементов\", function () { const data = pm.response.json(); pm.expect(data.content).to.be.an(\"array\"); pm.expect(data.paging).to.be.an(\"object\"); data.content.forEach(function (item) { pm.expect(item.id).to.be.a(\"string\").and.not.empty; pm.expect(item.title).to.be.a(\"string\"); }); });",
+                  "const savedResponse = pm.response.json(); if (pm.response.code === 200 && Array.isArray(savedResponse.content) && savedResponse.content.length && typeof savedResponse.content[0].id === \"string\" && savedResponse.content[0].id) pm.collectionVariables.set(\"task_id\", savedResponse.content[0].id);"
                 ]
               }
             }
@@ -155,7 +155,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
-                  "pm.test(\"Ошибка авторизации\", function () { pm.expect(pm.response.json().statusCode).to.eql(401); });"
+                  "pm.test(\"Ошибка авторизации\", function () { const data = pm.response.json(); pm.expect(data.statusCode).to.eql(401); pm.expect(data.message).to.eql(\"Unauthorized\"); pm.expect(data.error).to.eql(\"Unauthorized\"); });"
                 ]
               }
             }
@@ -200,7 +200,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
-                  "pm.test(\"Ошибка авторизации\", function () { pm.expect(pm.response.json().statusCode).to.eql(401); });"
+                  "pm.test(\"Ошибка авторизации\", function () { const data = pm.response.json(); pm.expect(data.statusCode).to.eql(401); pm.expect(data.message).to.eql(\"Unauthorized\"); pm.expect(data.error).to.eql(\"Unauthorized\"); });"
                 ]
               }
             }
