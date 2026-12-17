@@ -1,4 +1,5 @@
 import os
+from collections.abc import Iterator
 
 import pytest
 from selenium import webdriver
@@ -21,7 +22,7 @@ def api_headers() -> dict[str, str]:
 
 
 @pytest.fixture
-def project_page():
+def project_page() -> Iterator[ProjectPage]:
     """Open an authenticated browser and close it after each test."""
     if not UI_URL:
         pytest.fail("Set YOUGILE_UI_URL in the local .env file")

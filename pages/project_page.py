@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -42,11 +43,19 @@ class ProjectPage:
         self.board_tab(name).click()
 
     def column(self, name: str) -> WebElement:
-        """Return a visible column heading, excluding its task count."""
-        return self.visible(
+        """Scroll to a column and return its visible heading."""
+        xpath = (
             "//span[contains(@class, 'line-clamp-3') "
             f"and normalize-space(text())='{name}']"
         )
+        element = self.wait.until(
+            EC.presence_of_element_located((By.XPATH, xpath))
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'nearest', "
+            "inline: 'nearest'});", element
+        )
+        return self.visible(xpath)
 
     def task(self, title: str) -> WebElement:
         """Return the task card with the requested title."""
