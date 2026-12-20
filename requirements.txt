@@ -1,6 +1,4 @@
 selenium
-pytest
 requests
-python-dotenv
+pytest
 allure-pytest
-flake8

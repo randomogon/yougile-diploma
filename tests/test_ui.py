@@ -11,6 +11,7 @@ TASK = "Авторизация пользователя по номеру тел
 
 
 @allure.feature("Проекты")
+@allure.story("Просмотр проекта")
 @allure.title("UI-01. Открытие проекта")
 @allure.description("Проверка заголовка тестового проекта.")
 @allure.severity(allure.severity_level.CRITICAL)
@@ -20,6 +21,7 @@ def test_project_title(project_page: ProjectPage) -> None:
 
 
 @allure.feature("Доски")
+@allure.story("Просмотр и переключение досок")
 @allure.title("UI-02. Просмотр колонок доски")
 @allure.description("Проверка наличия трех колонок основной доски.")
 @allure.severity(allure.severity_level.CRITICAL)
@@ -32,6 +34,7 @@ def test_board_columns(project_page: ProjectPage) -> None:
 
 
 @allure.feature("Задачи")
+@allure.story("Просмотр карточек задач")
 @allure.title("UI-03. Просмотр карточек задач")
 @allure.description("Проверка отображения двух известных задач.")
 @allure.severity(allure.severity_level.NORMAL)
@@ -45,6 +48,7 @@ def test_task_cards(project_page: ProjectPage) -> None:
 
 
 @allure.feature("Задачи")
+@allure.story("Просмотр карточек задач")
 @allure.title("UI-04. Открытие карточки задачи")
 @allure.description("Проверка заголовка в деталях открытой задачи.")
 @allure.severity(allure.severity_level.CRITICAL)
@@ -59,6 +63,7 @@ def test_open_task(project_page: ProjectPage) -> None:
 
 
 @allure.feature("Доски")
+@allure.story("Просмотр и переключение досок")
 @allure.title("UI-05. Переключение между досками")
 @allure.description("Проверка перехода на другую доску и обратно.")
 @allure.severity(allure.severity_level.CRITICAL)

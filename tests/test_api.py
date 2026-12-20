@@ -28,6 +28,7 @@ def check_list(
 
 
 @allure.feature("REST API")
+@allure.story("Получение списков")
 @allure.title("API-01. Получение списка проектов")
 @allure.description("Авторизованный запрос списка проектов.")
 @allure.severity(allure.severity_level.CRITICAL)
@@ -36,6 +37,7 @@ def test_projects(api_headers: dict[str, str]) -> None:
 
 
 @allure.feature("REST API")
+@allure.story("Получение списков")
 @allure.title("API-02. Получение списка досок")
 @allure.description("Авторизованный запрос списка досок.")
 @allure.severity(allure.severity_level.CRITICAL)
@@ -44,6 +46,7 @@ def test_boards(api_headers: dict[str, str]) -> None:
 
 
 @allure.feature("REST API")
+@allure.story("Получение списков")
 @allure.title("API-03. Получение списка задач")
 @allure.description("Авторизованный запрос списка задач.")
 @allure.severity(allure.severity_level.CRITICAL)
@@ -63,6 +66,7 @@ def check_unauthorized(headers: dict[str, str]) -> None:
 
 
 @allure.feature("REST API")
+@allure.story("Проверка авторизации")
 @allure.title("API-04. Запрос без токена")
 @allure.description("Список проектов недоступен без авторизации.")
 @allure.severity(allure.severity_level.CRITICAL)
@@ -71,6 +75,7 @@ def test_no_token() -> None:
 
 
 @allure.feature("REST API")
+@allure.story("Проверка авторизации")
 @allure.title("API-05. Запрос с невалидным токеном")
 @allure.description("Список проектов недоступен с неверным ключом.")
 @allure.severity(allure.severity_level.CRITICAL)

@@ -4,7 +4,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 
-from config import PROFILE, UI_URL
+from config import LOGIN_URL, PROFILE, UI_URL
 
 
 def main() -> None:
@@ -15,7 +15,7 @@ def main() -> None:
     service = Service(driver_path) if driver_path else Service()
     driver = webdriver.Chrome(service=service, options=options)
     try:
-        driver.get(UI_URL or "https://ru.yougile.com/")
+        driver.get(UI_URL or LOGIN_URL)
         input("Log in, open the sample project, then press Enter: ")
     finally:
         driver.quit()

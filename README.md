@@ -14,7 +14,7 @@ Copy-Item .env.example .env
 ```
 
 В локальном `.env` укажите API-ключ и URL тестового проекта
-«Пример проекта». Если Selenium Manager не может загрузить драйвер,
+«Пример проекта» в формате NAME=value. Если Selenium Manager не может загрузить драйвер,
 укажите путь к совместимому ChromeDriver в `YOUGILE_CHROMEDRIVER`.
 Не публикуйте ключ и профиль браузера.
 
@@ -46,7 +46,8 @@ allure serve allure-results
 ## Проверка стиля
 
 ```powershell
-python -m flake8 config.py conftest.py login_ui.py pages tests
+python -m pip install flake8
+python -m flake8 config.py conftest.py login_ui.py performance_check.py pages tests --count
 ```
 
 ## Материалы
@@ -60,8 +61,18 @@ python -m flake8 config.py conftest.py login_ui.py pages tests
 - [Результаты ручного UI](docs/manual-ui-results.md)
 - [Результаты ручного API](docs/manual-api-results.md)
 - [Итоговый отчет](docs/final-report.md)
+- [Дополнительная проверка производительности](docs/performance-results.md)
+- [Контрольный прогон 20.12](docs/control-run-20-12.md)
 
-Презентация и доказательства ручных прогонов приложены в Yonote.
+[Страница дипломной работы в Yonote](https://8961-1681.yonote.ru/share/a1c645e6-8154-4f50-a2ce-a312fe0f49ae) — тестовая документация, презентация, доказательства ручных прогонов и видеозащита.
+
+## Проверка времени ответа API
+
+```powershell
+python performance_check.py
+```
+
+Девять последовательных запросов, контрольный предел 2000 мс. Это не нагрузочное тестирование и не SLA сервиса.
 
 ## Postman
 
