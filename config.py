@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 def load_env(path: Path) -> None:
-    """Load NAME=value settings without overriding the environment."""
+    """Загрузить настройки из файла, не заменяя переменные среды."""
     if not path.is_file():
         return
     for raw_line in path.read_text(encoding="utf-8-sig").splitlines():
@@ -27,6 +27,7 @@ API_URL = os.getenv(
     "YOUGILE_API_URL", "https://yougile.com/api-v2"
 ).rstrip("/")
 API_KEY = os.getenv("YOUGILE_API_KEY", "")
-UI_URL = os.getenv("YOUGILE_UI_URL", "")
-LOGIN_URL = os.getenv("YOUGILE_LOGIN_URL", "https://ru.yougile.com/")
-PROFILE = ROOT / ".browser-profile"
+LOGIN_URL = os.getenv("YOUGILE_LOGIN_URL", "https://ru.yougile.com/team/")
+TEAM_URL = os.getenv("YOUGILE_TEAM_URL", "").rstrip("/")
+LOGIN = os.getenv("YOUGILE_LOGIN", "")
+PASSWORD = os.getenv("YOUGILE_PASSWORD", "")

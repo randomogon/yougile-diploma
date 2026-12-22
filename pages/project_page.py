@@ -4,22 +4,29 @@ from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from config import TEAM_URL
+
 
 class ProjectPage:
-    """Read-only interactions with the YouGile sample project."""
+    """Действия на странице проекта YouGile."""
 
     def __init__(self, driver: WebDriver) -> None:
-        """Store the browser and initialize explicit waits."""
+        """Запомнить браузер и настроить явные ожидания."""
         self.driver = driver
         self.wait = WebDriverWait(driver, 25)
 
-    def open(self, url: str) -> None:
-        """Navigate to the project and wait for its board tab."""
-        self.driver.get(url)
-        self.board_tab("Сайт для зоомагазина")
+    def open(self, title: str, board: str) -> None:
+        """Открыть созданный проект и дождаться вкладки доски."""
+        self.driver.get(TEAM_URL)
+        self.visible(
+            "//div[contains(@class, 'truncate') "
+            f"and normalize-space(text())='{title}']"
+        ).click()
+        self.project_title(title)
+        self.board_tab(board)
 
     def visible(self, xpath: str) -> WebElement:
-        """Return the first visible element matching an XPath."""
+        """Найти первый видимый элемент по XPath."""
         return self.wait.until(
             lambda driver: next(
                 (
@@ -32,18 +39,18 @@ class ProjectPage:
         )
 
     def board_tab(self, name: str) -> WebElement:
-        """Return the visible tab for the named board."""
+        """Найти вкладку указанной доски."""
         return self.visible(
             "//div[contains(@class, 'whitespace-nowrap') "
             f"and normalize-space(text())='{name}']"
         )
 
     def select_board(self, name: str) -> None:
-        """Switch to the named board without changing project data."""
+        """Переключиться на указанную доску."""
         self.board_tab(name).click()
 
     def column(self, name: str) -> WebElement:
-        """Scroll to a column and return its visible heading."""
+        """Прокрутить доску до нужной колонки и вернуть её заголовок."""
         xpath = (
             "//span[contains(@class, 'line-clamp-3') "
             f"and normalize-space(text())='{name}']"
@@ -58,25 +65,26 @@ class ProjectPage:
         return self.visible(xpath)
 
     def task(self, title: str) -> WebElement:
-        """Return the task card with the requested title."""
+        """Найти карточку задачи по заголовку."""
         return self.visible(
             f"//span[normalize-space(text())='{title}' and @class='']"
         )
 
     def open_task(self, title: str) -> None:
-        """Open a task card without editing it."""
+        """Открыть карточку задачи."""
         self.task(title).click()
 
     def task_details(self, title: str) -> WebElement:
-        """Return the title displayed inside the opened task details."""
+        """Найти заголовок в открытой карточке."""
         return self.visible(
             "//span[contains(@class, 'text-18') "
             f"and normalize-space(text())='{title}']"
         )
 
-    def project_title(self) -> str:
-        """Return the project title shown in the header."""
-        element = self.visible(
-            "//*[normalize-space(text())='Проект “Пример проекта”']"
-        )
-        return element.text
+    def project_title(self, title: str) -> str:
+        """Вернуть название активного проекта в левой панели."""
+        return self.visible(
+            "//div[contains(@class, 'bg-panel-background-active')]"
+            "//div[contains(@class, 'truncate') "
+            f"and normalize-space(text())='{title}']"
+        ).text

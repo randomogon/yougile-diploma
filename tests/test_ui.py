@@ -2,77 +2,100 @@ import allure
 import pytest
 
 from pages.project_page import ProjectPage
+from data_factory import ProjectData
 
 
 pytestmark = pytest.mark.ui
-MAIN_BOARD = "Сайт для зоомагазина"
-OTHER_BOARD = "Фрилансер"
-TASK = "Авторизация пользователя по номеру телефона"
 
 
 @allure.feature("Проекты")
 @allure.story("Просмотр проекта")
 @allure.title("UI-01. Открытие проекта")
-@allure.description("Проверка заголовка тестового проекта.")
 @allure.severity(allure.severity_level.CRITICAL)
-def test_project_title(project_page: ProjectPage) -> None:
-    with allure.step("Проверить заголовок открытого проекта"):
-        assert project_page.project_title() == "Проект “Пример проекта”"
+def test_project_title(
+    project: ProjectData, project_page: ProjectPage
+) -> None:
+    with allure.step("Создать доску для нового проекта"):
+        project.board(project.main_board)
+    with allure.step("Открыть проект и проверить его название"):
+        project_page.open(project.title, project.main_board)
+        assert project_page.project_title(
+            project.title
+        ) == project.title
 
 
 @allure.feature("Доски")
 @allure.story("Просмотр и переключение досок")
 @allure.title("UI-02. Просмотр колонок доски")
-@allure.description("Проверка наличия трех колонок основной доски.")
 @allure.severity(allure.severity_level.CRITICAL)
-def test_board_columns(project_page: ProjectPage) -> None:
-    with allure.step("Открыть доску сайта для зоомагазина"):
-        project_page.select_board(MAIN_BOARD)
-    with allure.step("Проверить заголовки колонок"):
-        for name in ("Входящие задачи", "Дизайн", "Тестирование"):
+def test_board_columns(
+    project: ProjectData, project_page: ProjectPage
+) -> None:
+    names = (project.first_column, "Дизайн", "Тестирование")
+    with allure.step("Создать доску с тремя колонками"):
+        board = project.board(project.main_board)
+        for name in names:
+            project.column(board, name)
+    with allure.step("Открыть доску"):
+        project_page.open(project.title, project.main_board)
+        project_page.select_board(project.main_board)
+    with allure.step("Проверить заголовки всех трёх колонок"):
+        for name in names:
             assert project_page.column(name).is_displayed()
 
 
 @allure.feature("Задачи")
 @allure.story("Просмотр карточек задач")
 @allure.title("UI-03. Просмотр карточек задач")
-@allure.description("Проверка отображения двух известных задач.")
 @allure.severity(allure.severity_level.NORMAL)
-def test_task_cards(project_page: ProjectPage) -> None:
-    with allure.step("Открыть основную доску"):
-        project_page.select_board(MAIN_BOARD)
-        project_page.column("Входящие задачи")
-    with allure.step("Проверить наличие карточек задач"):
-        assert project_page.task(TASK).is_displayed()
-        assert project_page.task("Фильтры по каталогу").is_displayed()
+def test_task_cards(project: ProjectData, project_page: ProjectPage) -> None:
+    with allure.step("Создать доску, колонку и две задачи"):
+        board = project.board(project.main_board)
+        column = project.column(board, project.first_column)
+        project.task(column, project.first_task)
+        project.task(column, project.second_task)
+    with allure.step("Открыть доску и найти колонку"):
+        project_page.open(project.title, project.main_board)
+        project_page.column(project.first_column)
+    with allure.step("Проверить отображение обеих карточек"):
+        assert project_page.task(project.first_task).is_displayed()
+        assert project_page.task(project.second_task).is_displayed()
 
 
 @allure.feature("Задачи")
 @allure.story("Просмотр карточек задач")
 @allure.title("UI-04. Открытие карточки задачи")
-@allure.description("Проверка заголовка в деталях открытой задачи.")
 @allure.severity(allure.severity_level.CRITICAL)
-def test_open_task(project_page: ProjectPage) -> None:
-    with allure.step("Открыть основную доску"):
-        project_page.select_board(MAIN_BOARD)
-        project_page.column("Входящие задачи")
-    with allure.step("Открыть карточку задачи"):
-        project_page.open_task(TASK)
-    with allure.step("Проверить заголовок открытой карточки"):
-        assert project_page.task_details(TASK).text == TASK
+def test_open_task(project: ProjectData, project_page: ProjectPage) -> None:
+    with allure.step("Создать доску, колонку и задачу"):
+        board = project.board(project.main_board)
+        column = project.column(board, project.first_column)
+        project.task(column, project.first_task)
+    with allure.step("Открыть доску и карточку"):
+        project_page.open(project.title, project.main_board)
+        project_page.column(project.first_column)
+        project_page.open_task(project.first_task)
+    with allure.step("Проверить заголовок в деталях задачи"):
+        assert project_page.task_details(
+            project.first_task
+        ).text == project.first_task
 
 
 @allure.feature("Доски")
 @allure.story("Просмотр и переключение досок")
 @allure.title("UI-05. Переключение между досками")
-@allure.description("Проверка перехода на другую доску и обратно.")
 @allure.severity(allure.severity_level.CRITICAL)
-def test_switch_board(project_page: ProjectPage) -> None:
-    with allure.step("Открыть доску Фрилансер"):
-        project_page.select_board(OTHER_BOARD)
-    with allure.step("Проверить колонку Бэклог"):
+def test_switch_board(project: ProjectData, project_page: ProjectPage) -> None:
+    with allure.step("Создать две доски с разными колонками"):
+        main = project.board(project.main_board)
+        project.column(main, project.first_column)
+        other = project.board(project.other_board)
+        project.column(other, "Бэклог")
+    with allure.step("Открыть основную доску"):
+        project_page.open(project.title, project.main_board)
+    with allure.step("Переключиться на Фрилансер и проверить Бэклог"):
+        project_page.select_board(project.other_board)
         assert project_page.column("Бэклог").is_displayed()
-    with allure.step("Вернуться на основную доску"):
-        project_page.select_board(MAIN_BOARD)
-    with allure.step("Проверить колонку Входящие задачи"):
-        assert project_page.column("Входящие задачи").is_displayed()
+    with allure.step("Вернуться на основную доску и проверить колонку"):
+        project_page.select_board(project.main_board)
+        assert project_page.column(project.first_column).is_displayed()

@@ -12,7 +12,7 @@ RESOURCES = ("projects", "boards", "task-list")
 
 
 def main() -> int:
-    """Measure sequential authenticated GET requests; no load generation."""
+    """Измерить время последовательных GET-запросов без нагрузки."""
     if not API_KEY:
         print("Set YOUGILE_API_KEY in .env")
         return 1
