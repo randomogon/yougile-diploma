@@ -46,4 +46,4 @@ UI-тесты выполняются в чистом браузере с авт�
 Тест-кейсы и чек-лист оформлены отдельно в [XLS](attachments/). В чек-листе отдельно указана дополнительная проверка NF-11.
 
 ## Публичный репозиторий
-https://github.com/randomogon/yougile-diploma
+[Репозиторий с автотестами](https://github.com/randomogon/yougile-diploma)
