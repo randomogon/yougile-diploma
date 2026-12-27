@@ -14,7 +14,7 @@ RESOURCES = ("projects", "boards", "task-list")
 def main() -> int:
     """Измерить время последовательных GET-запросов без нагрузки."""
     if not API_KEY:
-        print("Set YOUGILE_API_KEY in .env")
+        print("Укажите YOUGILE_API_KEY в локальном .env")
         return 1
     print("PERF_LIMIT_MS", LIMIT_MS)
     print("START", datetime.datetime.now().astimezone().isoformat())

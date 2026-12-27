@@ -15,6 +15,7 @@ pytestmark = pytest.mark.ui
 def test_project_title(
     project: ProjectData, project_page: ProjectPage
 ) -> None:
+    """Сверить название открытого проекта с созданным через API."""
     with allure.step("Создать доску для нового проекта"):
         project.board(project.main_board)
     with allure.step("Открыть проект и проверить его название"):
@@ -31,6 +32,7 @@ def test_project_title(
 def test_board_columns(
     project: ProjectData, project_page: ProjectPage
 ) -> None:
+    """Проверить видимость трёх колонок на созданной доске."""
     names = (project.first_column, "Дизайн", "Тестирование")
     with allure.step("Создать доску с тремя колонками"):
         board = project.board(project.main_board)
@@ -49,6 +51,7 @@ def test_board_columns(
 @allure.title("UI-03. Просмотр карточек задач")
 @allure.severity(allure.severity_level.NORMAL)
 def test_task_cards(project: ProjectData, project_page: ProjectPage) -> None:
+    """Проверить отображение обеих задач на доске проекта."""
     with allure.step("Создать доску, колонку и две задачи"):
         board = project.board(project.main_board)
         column = project.column(board, project.first_column)
@@ -67,6 +70,7 @@ def test_task_cards(project: ProjectData, project_page: ProjectPage) -> None:
 @allure.title("UI-04. Открытие карточки задачи")
 @allure.severity(allure.severity_level.CRITICAL)
 def test_open_task(project: ProjectData, project_page: ProjectPage) -> None:
+    """Сверить заголовок открытой карточки с названием задачи."""
     with allure.step("Создать доску, колонку и задачу"):
         board = project.board(project.main_board)
         column = project.column(board, project.first_column)
@@ -86,6 +90,7 @@ def test_open_task(project: ProjectData, project_page: ProjectPage) -> None:
 @allure.title("UI-05. Переключение между досками")
 @allure.severity(allure.severity_level.CRITICAL)
 def test_switch_board(project: ProjectData, project_page: ProjectPage) -> None:
+    """Проверить смену колонок при переходе между досками и обратно."""
     with allure.step("Создать две доски с разными колонками"):
         main = project.board(project.main_board)
         project.column(main, project.first_column)

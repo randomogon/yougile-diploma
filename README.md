@@ -46,7 +46,7 @@ python performance_check.py
 - [Результаты ручного UI](docs/manual-ui-results.md)
 - [Результаты ручного API](docs/manual-api-results.md)
 - [Результаты нефункциональных проверок](docs/nonfunctional-results.md)
-- [Итоговый отчёт](docs/final-report.md)
+- [Итоговый отчёт и повторная проверка 27.12.2026](docs/final-report.md)
 - [Контрольный прогон 23.12.2026](docs/control-run-23-12.md)
 - [Коллекция Postman](postman/YouGile.postman_collection.json)
 - [Документация API](https://ru.yougile.com/api/)

@@ -28,4 +28,11 @@ Windows, Chrome, Firefox, Python, pytest, Selenium, Requests, Postman, Excel, Al
 Запланированные проверки выполнены, результаты зафиксированы, наблюдения задокументированы, отчёт и приложения подготовлены.
 
 ## Связанные материалы
-[UI-тест-кейсы](ui-test-cases.md), [API-тест-кейсы](api-test-cases.md), [чек-лист](checklist.md), [итоговый отчёт](final-report.md).
+- [Ручные тест-кейсы UI (XLS)](attachments/YouGile_UI_test_cases.xls)
+- [Тест-кейсы API (XLS)](attachments/YouGile_API_test_cases.xls)
+- [Нефункциональный чек-лист (XLS)](attachments/YouGile_checklist.xls)
+- [Коллекция Postman (JSON)](../postman/YouGile.postman_collection.json)
+
+## Результаты тестирования
+
+[Итоговый отчёт](final-report.md) · [Ручные проверки UI](manual-ui-results.md) · [Проверки API](manual-api-results.md) · [Нефункциональные проверки](nonfunctional-results.md) · [Автотесты](control-run-23-12.md) · [Баг-репорт со скриншотами](attachments/YouGile_BUG-01.pdf)

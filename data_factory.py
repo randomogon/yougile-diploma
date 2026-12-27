@@ -11,7 +11,7 @@ from config import API_URL
 class ProjectData:
     """Данные отдельного проекта, созданного для одного теста."""
 
-    headers: dict[str, str]
+    headers: dict[str, str] = field(repr=False)
     title: str = field(
         default_factory=lambda: f"qa-diploma-{uuid4().hex[:12]}"
     )
